@@ -48,20 +48,3 @@ int	ps_pars_flags(char **input, t_config *data)
 		data->strategy = ADAPTIVE;
 	return (i);
 }
-
-// int	ps_checknum(char **input)
-// {
-// 	char	*str;
-// 	while (*input)
-// 	{
-// 		str = **input;
-// 		while (*str == ' ' || (*str >= '\t' && *str <= '\r'))
-// 			str++;
-// 		while (ps_isdigit(*str))
-// 			str++;
-// 		if (*str)
-// 			return (0);
-// 		input++;
-// 	}
-// 	return (1);
-// }

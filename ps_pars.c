@@ -12,6 +12,21 @@
 
 #include "push_swap.h"
 
+static int	ps_checknum(char **input)
+{
+	char	*str;
+	while (*input)
+	{
+		str = **input;
+		while (ps_isdigit(*str))
+			str++;
+		if (*str)
+			return (0);
+		input++;
+	}
+	return (1);
+}
+
 static unsigned int	ps_count_args(char **input)
 {
 	unsigned int	count;
@@ -56,6 +71,11 @@ int	ps_pars(char **input, t_config *data)
 		return (0);
 	splited = ps_spliter(input, splited);
 	i = ps_pars_flags(splited, data);
+	if (!ps_checknum(input + i))
+	{
+		ps_free_all(splited, count);
+		return (0);
+	}
 	ps_free_all(splited, count);
 	return (1);
 }
