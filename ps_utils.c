@@ -18,17 +18,44 @@ int	exit_error(void)
 	return (1);
 }
 
-int	ps_strcmp(char *str1, char *str2)
+int	ps_strcmp(const char *str1, const char *str2)
 {
 	while (*str1 && *str1 == *str2)
 	{
 		str1++;
 		str2++;
 	}
-	return (*str1 - *str2);
+	return (*(unsigned char *)str1 - *(unsigned char *)str2);
 }
 
 int	ps_isdigit(char chr)
 {
 	return (chr >= '0' && chr <= '9');
+}
+
+int	ps_isspace(char chr)
+{
+	return (chr == ' ' || (chr >= '\t' && chr <= '\r'));
+}
+
+long	ps_atol(const char *str)
+{
+	int		sign;
+	long	result;
+
+	sign = 1;
+	result = 0;
+	if (*str == '+' || *str == '-')
+	{
+		if (*str == '-')
+			sign = -1;
+		str++;
+	}
+	while (ps_isdigit(*str))
+	{
+		result *= 10;
+		result += *str - '0';
+		str++;
+	}
+	return (result * sign);
 }

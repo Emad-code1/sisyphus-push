@@ -6,7 +6,7 @@
 /*   By: yfaouzi <yfaouzi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 11:04:09 by yfaouzi           #+#    #+#             */
-/*   Updated: 2026/12/24 12:36:37 by yfaouzi          ###   ########.fr       */
+/*   Updated: 2026/12/24 15:14:50 by yfaouzi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,12 +37,15 @@ typedef struct s_config
 	int				bench;
 }					t_config;
 
-char				**ps_split(char const *str, char sep);
+char				**ps_split(const char *str);
 void				*ps_free_all(char **arr, size_t size);
-unsigned int		ps_count_words(char const *str, char sep);
+unsigned int		ps_count_words(const char *str);
 int					ps_pars(char **input, t_config *data);
 int					exit_error(void);
-int					ps_strcmp(char *str1, char *str2);
+int					ps_strcmp(const char *str1, const char *str2);
 int					ps_isdigit(char chr);
+int					ps_pars_flags(char **input, t_config *data);
+long				ps_atol(const char *str);
+int					ps_isspace(char chr);
 
 #endif
