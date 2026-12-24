@@ -6,7 +6,7 @@
 /*   By: yfaouzi <yfaouzi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 11:53:37 by yfaouzi           #+#    #+#             */
-/*   Updated: 2026/12/24 15:15:35 by yfaouzi          ###   ########.fr       */
+/*   Updated: 2026/12/24 16:05:18 by yfaouzi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,9 +15,10 @@
 static int	ps_checknum(char **input)
 {
 	char	*str;
+
 	while (*input)
 	{
-		str = **input;
+		str = *input;
 		while (ps_isdigit(*str))
 			str++;
 		if (*str)
