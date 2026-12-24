@@ -6,7 +6,7 @@
 /*   By: yfaouzi <yfaouzi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 18:25:21 by yfaouzi           #+#    #+#             */
-/*   Updated: 2026/12/23 18:28:30 by yfaouzi          ###   ########.fr       */
+/*   Updated: 2026/12/24 12:36:18 by yfaouzi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,5 +22,5 @@ int	main(int argc, char **argv)
 	if (!ps_pars(argv + 1, &data))
 		return (exit_error());
 	printf("working on...\n");
-	return(0);
+	return (0);
 }
