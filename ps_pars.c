@@ -64,6 +64,7 @@ int	ps_pars_flags(char **input, t_config *data)
 
 	i = 0;
 	data->strategy = NONE;
+	data->bench = 0;
 	while (input[i])
 	{
 		mode = ps_check_flags(input[i]);
@@ -73,6 +74,7 @@ int	ps_pars_flags(char **input, t_config *data)
 			data->strategy = mode;
 		else
 			break ;
+		i++;
 	}
 	if (!data->strategy)
 		data->strategy = ADAPTIVE;
