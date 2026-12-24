@@ -21,5 +21,6 @@ int	main(int argc, char **argv)
 		return (1);
 	if (!ps_pars(argv + 1, &data))
 		return (exit_error());
-	reurn(0);
+	printf("working on...\n");
+	return(0);
 }

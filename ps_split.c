@@ -72,13 +72,13 @@ static char	*word_dup(char const *str, char sep)
 
 char	**ps_split(char const *str, char sep)
 {
-	char			**arr;
-	unsigned int	i;
+	char	**splited;
+	size_t	i;
 
 	if (!str)
 		return (NULL);
-	arr = malloc(sizeof(*arr) * (ps_count_words(str, sep) + 1));
-	if (!arr)
+	splited = malloc(sizeof(*splited) * (ps_count_words(str, sep) + 1));
+	if (!splited)
 		return (NULL);
 	i = 0;
 	while (*str)
@@ -87,14 +87,14 @@ char	**ps_split(char const *str, char sep)
 			str++;
 		if (*str)
 		{
-			arr[i] = word_dup(str, sep);
-			if (!arr[i])
-				return (free_all(arr, i));
+			splited[i] = word_dup(str, sep);
+			if (!splited[i])
+				return (ps_free_all(splited, i));
 			while (*str && *str != sep)
 				str++;
 			i++;
 		}
 	}
-	arr[i] = NULL;
-	return (arr);
+	splited[i] = NULL;
+	return (splited);
 }
