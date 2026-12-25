@@ -19,6 +19,10 @@ static int	ps_checknum(char **input)
 	while (*input)
 	{
 		str = *input;
+		if (*str == '-' || *str == '+')
+			str++;
+		if (!*str)
+			return (0);
 		while (ps_isdigit(*str))
 			str++;
 		if (*str)
