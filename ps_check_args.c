@@ -12,7 +12,7 @@
 
 #include "push_swap.h"
 
-static int	p_check_flags(char *flag)
+static int	ps_check_flags(char *flag)
 {
 	if (!ps_strcmp(flag, "--simple"))
 		return (SIMPLE);
@@ -35,7 +35,7 @@ int	ps_pars_flags(char **input, t_config *data)
 	data->bench = 0;
 	while (input[i])
 	{
-		mode = p_check_flags(input[i]);
+		mode = ps_check_flags(input[i]);
 		if (!ps_strcmp(input[i], "--bench") && !data->bench)
 			data->bench = 1;
 		else if (mode && !data->strategy)
@@ -47,4 +47,30 @@ int	ps_pars_flags(char **input, t_config *data)
 	if (!data->strategy)
 		data->strategy = ADAPTIVE;
 	return (i);
+}
+
+int	ps_pars_vals(char **input, int *vals)
+{
+	long			nbr;
+	unsigned int	i;
+	unsigned int	j;
+
+	i = 0;
+	while (*input)
+	{
+		nbr = ps_atol(*input);
+		if (nbr > INT_MAX || nbr < INT_MIN)
+			return (0);
+		j = 0;
+		while (j < i)
+		{
+			if (vals[j] == nbr)
+				return (0);
+			j++;
+		}
+		vals[i] = nbr;
+		input++;
+		i++;
+	}
+	return (1);
 }
