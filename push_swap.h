@@ -15,6 +15,7 @@
 
 # include <stdlib.h>
 # include <unistd.h>
+# include <limits.h>
 
 # define NONE 0
 # define SIMPLE 1
@@ -22,17 +23,9 @@
 # define COMPLEX 3
 # define ADAPTIVE 4
 
-typedef struct s_vals
-{
-	struct s_node	*prev;
-	struct s_node	*next;
-	int				value;
-	size_t			index;
-}					t_vals;
-
 typedef struct s_config
 {
-	t_vals			*list;
+	int				*vals;
 	int				strategy;
 	int				bench;
 }					t_config;
