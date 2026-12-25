@@ -14,7 +14,7 @@
 
 int	exit_error(void)
 {
-	write(2, "ERROR\n", 6);
+	write(2, "Error\n", 6);
 	return (1);
 }
 
