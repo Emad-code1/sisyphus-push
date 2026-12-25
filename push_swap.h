@@ -41,5 +41,6 @@ int					ps_isdigit(char chr);
 int					ps_pars_flags(char **input, t_config *data);
 long				ps_atol(const char *str);
 int					ps_isspace(char chr);
+int					ps_pars_vals(char **input, int *vals);
 
 #endif
