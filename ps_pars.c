@@ -71,6 +71,8 @@ int	ps_pars(char **input, t_config *data)
 	if (!splited)
 		return (0);
 	splited = ps_spliter(input, splited);
+	if (!splited)
+		return (0);
 	i = ps_pars_flags(splited, data);
 	if (!ps_checknum(input + i))
 	{
