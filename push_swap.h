@@ -26,6 +26,7 @@
 typedef struct s_config
 {
 	int				*vals;
+	int				size;
 	int				strategy;
 	int				bench;
 }					t_config;
