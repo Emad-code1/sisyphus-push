@@ -56,8 +56,11 @@ static char	**ps_spliter(char **input, unsigned int size)
 	while (*input)
 	{
 		temp = ps_split(*input);
-		if (!temp)
+		if (!temp || !*temp)
+		{
+			free(temp);
 			return (ps_free_all(splited, i));
+		}
 		j = 0;
 		while (temp[j])
 			splited[i++] = temp[j++];
@@ -79,15 +82,16 @@ int	ps_pars(char **input, t_config *data)
 	if (!splited)
 		return (0);
 	i = ps_pars_flags(splited, data);
-	if (!ps_checknum(input + i))
-	{
-		ps_free_all(splited, count);
-		return (0);
-	}
 	data->vals = malloc(sizeof(int) * (count - i));
 	if (!data->vals)
 	{
 		ps_free_all(splited, count);
+		return (0);
+	}
+	if (!ps_checknum(splited + i) || !ps_pars_vals(splited + i, data->vals))
+	{
+		ps_free_all(splited, count);
+		free(data->vals);
 		return (0);
 	}
 	data->size = count - i;
