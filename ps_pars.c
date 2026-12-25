@@ -38,12 +38,16 @@ static unsigned int	ps_count_args(char **input)
 	return (count);
 }
 
-static char	**ps_spliter(char **input, char **splited)
+static char	**ps_spliter(char **input, unsigned int size)
 {
 	char			**temp;
+	char			**splited;
 	unsigned int	i;
 	unsigned int	j;
 
+	splited = malloc((size + 1) * sizeof(char *));
+	if (!splited)
+		return (NULL);
 	i = 0;
 	while (*input)
 	{
@@ -67,10 +71,7 @@ int	ps_pars(char **input, t_config *data)
 	unsigned int	i;
 
 	count = ps_count_args(input);
-	splited = malloc((count + 1) * sizeof(char *));
-	if (!splited)
-		return (0);
-	splited = ps_spliter(input, splited);
+	splited = ps_spliter(input, count);
 	if (!splited)
 		return (0);
 	i = ps_pars_flags(splited, data);
@@ -79,6 +80,13 @@ int	ps_pars(char **input, t_config *data)
 		ps_free_all(splited, count);
 		return (0);
 	}
+	data->vals = malloc(sizeof(int) * (count - i));
+	if (!data->vals)
+	{
+		ps_free_all(splited, count);
+		return (0);
+	}
+	data->size = count - i;
 	ps_free_all(splited, count);
 	return (1);
 }
