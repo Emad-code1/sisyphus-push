@@ -13,13 +13,14 @@
 #include "push_swap.h"
 #include <stdio.h>
 
-int	main(int argc, char **argv)
+int main(void)
 {
-	t_config	data;
+    int i;
 
-	if (argc < 2)
-		return (1);
-	if (!ps_pars(argv + 1, &data))
-		return (exit_error());
-	reurn(0);
+    int arr[] = {-9, 8, -7, 6, 5, 4, 3};
+    radex_sort(arr, 7);
+    i = 0;
+    while (i < 7)
+        printf("%d ", arr[i++]);
+	return (0);
 }

@@ -16,18 +16,6 @@
 # include <stdlib.h>
 # include <unistd.h>
 
-typedef struct s_config
-{
-	int			*vals;
-	int			size;
-	int			mode;
-	int			bench;
-}				t_config;
-
-char			**ps_split(char const *str, char sep);
-void			*ps_free_all(char **arr, size_t size);
-unsigned int	ps_count_words(char const *str, char sep);
-int				ps_pars(char **input, t_config *data);
-int				exit_error(void);
+void	radex_sort(int *arr, unsigned int size);
 
 #endif
