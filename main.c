@@ -16,11 +16,11 @@
 int main(void)
 {
     int i;
+    int arr[] = {2000000000, -200000000, -3};
 
-    int arr[] = {-9, 8, -7, 6, 5, 4, 3};
-    radex_sort(arr, 7);
+    radex_sort(arr, 3);
     i = 0;
-    while (i < 7)
+    while (i < 3)
         printf("%d ", arr[i++]);
 	return (0);
 }
