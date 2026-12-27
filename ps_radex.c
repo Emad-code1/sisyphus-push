@@ -80,7 +80,7 @@ static void    ft_bzero(int *area, unsigned int size)
 
 static void    get_count(int *arr, int *output, unsigned int size, long exep)
 {
-    int count[10] = {0};
+    int count[10];
     int i;
 
     i = 0;
@@ -120,10 +120,10 @@ void    radex_sort(int arr[], unsigned int size)
     int min;
     long    exep;
 
-    dignum = get_digitnum(get_max(arr, size));
     min = get_min(arr, size);
     if (min < 0)
         change_vals(arr, size, -min);
+    dignum = get_digitnum(get_max(arr, size));
     exep = 1;
     while (dignum)
     {
