@@ -44,19 +44,6 @@ static int get_min(int *arr, unsigned int size)
     return (min);
 }
 
-static int get_digitnum(int max)
-{
-    int dignum;
-
-    dignum = 1;
-    while (max > 9)
-    {
-        max /= 10;
-        dignum++;
-    }
-    return (dignum);
-}
-
 static void    get_perfex_sum(int *count)
 {
     unsigned int i;
@@ -69,7 +56,7 @@ static void    get_perfex_sum(int *count)
     }
 }
 
-static void    ft_bzero(int *area, unsigned int size)
+static void    ps_bzero(int *area, unsigned int size)
 {
     int  i;
 
@@ -82,14 +69,16 @@ static void    get_count(int *arr, int *output, unsigned int size, long exep)
 {
     int count[10];
     int i;
+    long    min;
 
     i = 0;
-    ft_bzero(count, 10);
+    ps_bzero(count, 10);
+    min = get_min(arr, size);
     while (i < size)
-        count[(arr[i++] / exep) % 10]++;
+        count[((arr[i++] - min) / exep) % 10]++;
     get_perfex_sum(count);
     while (--i >= 0)
-        output[--count[(arr[i] / exep) % 10]] = arr[i];
+        output[--count[((arr[i] - min) / exep) % 10]] = arr[i];
 }
 
 static void    copy_arr(int *dest, int *src, unsigned int size)
@@ -104,34 +93,18 @@ static void    copy_arr(int *dest, int *src, unsigned int size)
     }
 }
 
-static void    change_vals(int *arr, unsigned int size, int add)
-{
-    unsigned int i;
-
-    i = 0;
-    while (i < size)
-        arr[i++] += add; 
-}
-
-void    radex_sort(int arr[], unsigned int size)
+void    radex_sort(int *arr, unsigned int size)
 {
     int output[size];
-    int dignum;
-    int min;
+    long range;
     long    exep;
 
-    min = get_min(arr, size);
-    if (min < 0)
-        change_vals(arr, size, -min);
-    dignum = get_digitnum(get_max(arr, size));
+    range = (long)get_max(arr, size) - get_min(arr, size);
     exep = 1;
-    while (dignum)
+    while (range / exep > 0)
     {
         get_count(arr, output, size, exep);
         copy_arr(arr, output, size);
         exep *= 10;
-        dignum--;
     }
-    if (min < 0)
-        change_vals(arr, size, min);
 }
