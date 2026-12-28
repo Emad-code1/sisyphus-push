@@ -6,7 +6,7 @@
 /*   By: yfaouzi <yfaouzi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 11:04:09 by yfaouzi           #+#    #+#             */
-/*   Updated: 2026/12/23 18:27:10 by yfaouzi          ###   ########.fr       */
+/*   Updated: 2026/12/28 12:26:56 by yfaouzi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,6 @@
 # include <stdlib.h>
 # include <unistd.h>
 
-void	radex_sort(int *arr, unsigned int size);
+void	radix_sort(int *arr, unsigned int size);
 
 #endif
