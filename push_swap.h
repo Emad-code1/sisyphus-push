@@ -65,6 +65,7 @@ typedef struct s_config
     float           disorder;
 }					t_config;
 
+/*build stack*/
 t_node *new_node(long value);
 void    add_from_top(t_stack *s, t_node *n);
 void    add_from_bottom(t_stack *s, t_node *n);
@@ -72,23 +73,7 @@ void    free_nodes(t_stack *stack);
 t_node  *remove_top(t_stack *s);
 t_node  *remove_bottom(t_stack *s);
 
-float compute_disorder(t_stack *a);
-void    print_disorder(t_stack *s);
-
-//parsing
-char				**ps_split(const char *str);
-void				*ps_free_all(char **arr, size_t size);
-unsigned int		ps_count_words(const char *str);
-int					ps_pars(char **input, t_config *data);
-int					exit_error(void);
-int					ps_strcmp(const char *str1, const char *str2);
-int					ps_isdigit(char chr);
-int					ps_pars_flags(char **input, t_config *data);
-long				ps_atol(const char *str);
-int					ps_isspace(char chr);
-int					ps_pars_vals(char **input, int *vals);
-
-//operations
+/*operations*/
 void    pa(t_stack *stack_a, t_stack *stack_b, ops *op);
 void    pb(t_stack *stack_a, t_stack *stack_b, ops *op);
 t_bool  swap_stack(t_stack *stack);
@@ -104,27 +89,7 @@ void    rra(t_stack *stack, ops *op);
 void    rrb(t_stack *stack, ops *op);
 void    rrr(t_stack *stack_a, t_stack *stack_b, ops *op);
 
-//sort_utils
-size_t ft_sqrt(size_t n);
-size_t	find_max(t_stack *stack);
-void    assign_index(t_stack *stack);
-void    push_b(t_stack *a, t_stack *b, ops *op, t_bool bool);
-size_t	find_max(t_stack *stack);
-void	bring_max_to_top(t_stack *stack, ops *op);
-size_t	find_min(t_stack *stack);
-void	bring_min_to_top(t_stack *stack, ops *op);
-//short_stack_sorting
-void	sort_two(t_stack *stack, ops *op);
-void	sort_three(t_stack *stack, ops *op);
-void	sort_five(t_stack *a, t_stack *b, ops *op);
-//simple_medium
-void    medium_sorting(t_stack *a, t_stack *b, ops *op);
-void    simple_sort(t_stack *stack_a, t_stack *stack_b, ops *op);
-//bench
-void    ft_putnbr(int n, ops *op);
-int     total_ops(ops *op);
-void    print_ops1(ops *op);
-void    print_ops2(ops *op);
-int     print_bench(t_stack *s, ops *op, int strategy);
+/*complex algorithm*/
+int ps_radix_sort(t_stack *a, t_stack *b);
 
 #endif
