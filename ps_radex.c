@@ -6,110 +6,69 @@
 /*   By: yfaouzi <yfaouzi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/26 16:18:29 by yfaouzi           #+#    #+#             */
-/*   Updated: 2026/12/28 12:34:10 by yfaouzi          ###   ########.fr       */
+/*   Updated: 2026/12/31 13:53:20 by yfaouzi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int	get_max(int *arr, unsigned int size)
+static unsigned int	get_max(t_node *stack)
 {
-	int				max;
-	unsigned int	i;
+	unsigned int	max;
 
-	max = arr[0];
-	i = 1;
-	while (i < size)
+	max = 0;
+	while (stack)
 	{
-		if (max < arr[i])
-			max = arr[i];
-		i++;
+		if (max < stack->index)
+			max = stack->index;
+		stack = stack->next;
 	}
 	return (max);
 }
 
-static int	get_min(int *arr, unsigned int size)
+static int	ps_check_bits(t_stack *a, t_stack *b, unsigned int bit)
 {
+	unsigned int	temp;
+	unsigned int	size;
+	unsigned int	count;
 	unsigned int	i;
-	int				min;
+	ops				mode;
 
+	size = a->size;
 	i = 0;
-	min = arr[i++];
 	while (i < size)
 	{
-		if (min > arr[i])
-			min = arr[i];
+		count = 0;
+		temp = a->top->index;
+		while (count++ < bit)
+			temp /= 2;
+		if (temp % 2)
+			ra(a, &mode);
+		else
+			pb(a, b, &mode);
 		i++;
 	}
-	return (min);
-}
-
-static void	get_perfix_sum(int *count)
-{
-	unsigned int	i;
-
-	i = 1;
-	while (i < 10)
-	{
-		count[i] = count[i] + count[i - 1];
-		i++;
-	}
-}
-
-static void	ps_bzero(int *area, unsigned int size)
-{
-	unsigned int	i;
-
 	i = 0;
-	while (i < size)
-		area[i++] = 0;
+	while (i < b->size)
+		pa(a, b, &mode);
+	if (mode.write_fail == -1)
+		return (0);
+	return (1);
 }
 
-static void	get_count(int *arr, int *output, unsigned int size, long exp)
+int	ps_radix_sort(t_stack *a, t_stack *b)
 {
-	int				count[10];
-	unsigned int	i;
-	long			min;
+	unsigned int	max;
+	unsigned int	bit;
 
-	i = 0;
-	ps_bzero(count, 10);
-	min = get_min(arr, size);
-	while (i < size)
-		count[((arr[i++] - min) / exp) % 10]++;
-	get_perfix_sum(count);
-	while (i-- > 0)
-        output[--count[((arr[i] - min) / exp) % 10]] = arr[i];
-}
-
-static void	copy_arr(int *dest, int *src, unsigned int size)
-{
-	unsigned int	i;
-
-	i = 0;
-	while (i < size)
+	max = get_max(a->top);
+	bit = 0;
+	while (max > 0)
 	{
-		dest[i] = src[i];
-		i++;
+		if (!ps_check_bits(a, b, bit))
+			return (0);
+		bit++;
+		max /= 2;
 	}
-}
-
-void	radix_sort(int *arr, unsigned int size)
-{
-	int		*temp;
-	long	range;
-	long	exp;
-
-	temp = malloc(sizeof(int) * size);
-	if (!temp)
-		return ;
-	range = (long)get_max(arr, size) - get_min(arr, size);
-	exp = 1;
-	while (range / exp > 0)
-	{
-		get_count(arr, temp, size, exp);
-		copy_arr(arr, temp, size);
-		exp *= 10;
-	}
-	free(temp);
-	return ;
+	return (1);
 }
