@@ -49,16 +49,16 @@ static int	build_stack(t_stack *stack, int *arr, unsigned int size)
 
 int	main(void)
 {
-	static t_stack	a;
-	static t_stack	b;
+	static t_stack	a[1];
 	t_node			*stack;
+	t_config		data[1];
 	unsigned int	size;
-	int				arr[500];
+	int				arr[100];
 
 	size = sizeof(arr) / sizeof(int);
 	for (int i = size, j = 0; j < size; i--, j++)
 		arr[j] = i;
-	if (!build_stack(&a, arr, size) || !ps_radix_sort(&a, &b))
+	if (!build_stack(a, arr, size) || !ps_adaptive(data, a))
 		return (1);
 	// stack = a.top;
 	// while (stack)
