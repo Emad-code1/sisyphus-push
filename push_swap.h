@@ -59,7 +59,7 @@ typedef int t_bool;
 typedef struct s_config
 {
 	int				*vals;
-	size_t				size;
+	size_t			size;
 	int				strategy;
 	int				bench;
     float           disorder;
@@ -90,6 +90,7 @@ void    rrb(t_stack *stack, ops *op);
 void    rrr(t_stack *stack_a, t_stack *stack_b, ops *op);
 
 /*complex algorithm*/
-int ps_radix_sort(t_stack *a, t_stack *b);
+int ps_radix_sort(t_stack *a);
+int	ps_adaptive(t_config *data, t_stack *a);
 
 #endif
