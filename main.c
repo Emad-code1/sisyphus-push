@@ -6,23 +6,65 @@
 /*   By: yfaouzi <yfaouzi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 18:25:21 by yfaouzi           #+#    #+#             */
-/*   Updated: 2026/12/28 12:28:31 by yfaouzi          ###   ########.fr       */
+/*   Updated: 2026/12/31 13:54:55 by yfaouzi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 #include <stdio.h>
 
-int	main(void)
+static int	get_index(int *arr, int val, unsigned int size)
 {
-	int				i;
-	unsigned int	size;
-	static int		arr[] = {-7, 7, -9, 2147483647, -2147483648};
+	int				index;
+	unsigned int	i;
 
-	size = sizeof(arr) / sizeof(int);
-	radix_sort(arr, size);
+	i = 0;
+	index = 0;
+	while (i < size)
+	{
+		if (val > arr[i])
+			index++;
+		i++;
+	}
+	return (index);
+}
+
+static int	build_stack(t_stack *stack, int *arr, unsigned int size)
+{
+	unsigned int	i;
+	t_node			*node;
+
 	i = 0;
 	while (i < size)
-		printf("%d ", arr[i++]);
+	{
+		node = new_node(arr[i]);
+		if (!node)
+			return (0);
+		node->index = get_index(arr, arr[i], size);
+		add_from_bottom(stack, node);
+		i++;
+	}
+	return (1);
+}
+
+int	main(void)
+{
+	static t_stack	a;
+	static t_stack	b;
+	t_node			*stack;
+	unsigned int	size;
+	int				arr[500];
+
+	size = sizeof(arr) / sizeof(int);
+	for (int i = size, j = 0; j < size; i--, j++)
+		arr[j] = i;
+	if (!build_stack(&a, arr, size) || !ps_radix_sort(&a, &b))
+		return (1);
+	// stack = a.top;
+	// while (stack)
+	// {
+	// 	printf("\n%d", stack->value);
+	// 	stack = stack->next;
+	// }
 	return (0);
 }
