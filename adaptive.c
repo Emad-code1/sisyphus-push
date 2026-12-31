@@ -6,7 +6,7 @@
 /*   By: yfaouzi <yfaouzi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/31 15:52:56 by yfaouzi           #+#    #+#             */
-/*   Updated: 2026/12/31 16:23:54 by yfaouzi          ###   ########.fr       */
+/*   Updated: 2026/12/31 18:09:13 by yfaouzi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,6 @@ int	ps_adaptive(t_config *data, t_stack *a)
 	int	disorder;
 
 	data->disorder = ps_compute_disorder(a->top);
-
 	if (data->strategy == COMPLEX || data->disorder >= 5000)
 		return (ps_radix_sort(a));
 	return (0);
